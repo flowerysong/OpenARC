@@ -14,6 +14,7 @@ All notable changes to this project will be documented in this file.
   reason.
 
 ### Fixed
+- libopenarc - crash in `arc_eoh()` with malformed ARC sets.
 
 ## [1.3.2](https://github.com/flowerysong/OpenARC/releases/tag/v1.3.2) - 2026-09-28
 

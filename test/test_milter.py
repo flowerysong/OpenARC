@@ -905,6 +905,11 @@ def test_milter_maximumheaders(run_miltertest):
         run_miltertest()
 
 
+def test_milter_i_overflow(run_miltertest):
+    run_miltertest([['ARC-Message-Signature', ' i=4294967296']])
+    run_miltertest([['ARC-Message-Signature', ' i=4294967297']])
+
+
 def test_milter_minimum_key_bits(run_miltertest):
     """A 2048-bit key passes when that is the minimum"""
     res = run_miltertest()

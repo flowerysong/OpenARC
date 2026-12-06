@@ -2927,7 +2927,7 @@ arc_eoh(ARC_MESSAGE *msg)
     bool                 keep;
     unsigned int         c;
     uint64_t             n;
-    unsigned int         nsets = 0;
+    uint64_t             nsets = 0;
     arc_kvsettype_t      type;
     ARC_STAT             status;
     char                *inst;
@@ -2980,14 +2980,11 @@ arc_eoh(ARC_MESSAGE *msg)
          set = arc_set_next(set, ARC_KVSETTYPE_ANY))
     {
         inst = arc_param_get(set, "i");
-        if (inst != NULL)
+        if (inst != NULL && arc_check_uint(inst, &n))
         {
-            n = strtoul(inst, NULL, 10);
             nsets = MAX(n, nsets);
         }
     }
-
-    msg->arc_nsets = nsets;
 
     if (nsets > 50)
     {
@@ -2997,11 +2994,13 @@ arc_eoh(ARC_MESSAGE *msg)
          * Chain Validation Status is "fail", and the algorithm stops
          * here.
          */
-        arc_error(msg, "Too many ARC sets: %u", nsets);
+        arc_error(msg, "Too many ARC sets: %" PRIu64, nsets);
         msg->arc_cstate = ARC_CHAIN_FAIL;
         msg->arc_infail = true;
         return ARC_STAT_SYNTAX;
     }
+
+    msg->arc_nsets = nsets;
 
     /* build up the array of ARC sets, for use later */
     if (nsets > 0)
