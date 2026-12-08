@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## Unreleased
+## [1.3.3](https://github.com/flowerysong/OpenARC/releases/tag/v1.3.3) - 2026-12-08
 
 ### Added
 * milter - `AuthResChain` configuration option to add `header.chain` to
