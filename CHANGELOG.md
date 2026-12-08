@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## Unreleased
+
+### Added
+
+### Changed
+
+### Fixed
+
 ## [1.3.3](https://github.com/flowerysong/OpenARC/releases/tag/v1.3.3) - 2026-12-08
 
 ### Added
