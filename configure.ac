@@ -33,7 +33,7 @@ m4_define([LIBVERSION_AGE], 1)
 # Autotools setup
 #
 AC_INIT([OpenARC],
-        [m4_join([], VERSION_RELEASE.VERSION_MAJOR_REV.VERSION_MINOR_REV, VERSION_PRE)],
+        [m4_join([~], VERSION_RELEASE.VERSION_MAJOR_REV.VERSION_MINOR_REV, VERSION_PRE)],
         [simta@umich.edu])
 
 AC_CONFIG_AUX_DIR([build-aux])

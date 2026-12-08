@@ -1054,7 +1054,7 @@ def test_milter_softwareheader(run_miltertest):
 
     assert res['headers'] == snapshot(
         [
-            ['ARC-Filter', IsStr(regex=r' OpenARC Filter v[0-9a-z\.]+ unknown-host \(unknown-jobid\)')],
+            ['ARC-Filter', IsStr(regex=r' OpenARC Filter v[0-9a-z\.~]+ unknown-host \(unknown-jobid\)')],
             ['Authentication-Results', ' example.com; arc=none smtp.remote-ip=127.0.0.1'],
             [
                 'ARC-Seal',
