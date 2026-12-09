@@ -38,7 +38,7 @@ In order to build OpenARC, you will need:
   work.
 * make
 * pkg-config or a compatible replacement.
-* [OpenSSL](https://openssl.org/) >= 1.0.0
+* [OpenSSL](https://openssl.org/) >= 1.1.0
 * Native implementations of `strlcat()` and `strlcpy()`,
   [libbsd](https://libbsd.freedesktop.org/), or some other library that
   provides them.

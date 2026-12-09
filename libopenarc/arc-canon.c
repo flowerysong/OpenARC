@@ -77,11 +77,7 @@ arc_canon_free(ARC_MESSAGE *msg, ARC_CANON *canon)
 
     if (canon->canon_hash != NULL)
     {
-#if OPENSSL_VERSION_NUMBER < 0x10100000L
-        EVP_MD_CTX_destroy(canon->canon_hash->hash_ctx);
-#else
         EVP_MD_CTX_free(canon->canon_hash->hash_ctx);
-#endif /* OpenSSL < 1.1.0 */
         BIO_free(canon->canon_hash->hash_tmpbio);
         ARC_FREE(canon->canon_hash);
     }
@@ -573,11 +569,7 @@ arc_canon_init(ARC_MESSAGE *msg, bool tmp, bool keep)
             return ARC_STAT_NORESOURCE;
         }
 
-#if OPENSSL_VERSION_NUMBER < 0x10100000L
-        cur->canon_hash->hash_ctx = EVP_MD_CTX_create();
-#else
         cur->canon_hash->hash_ctx = EVP_MD_CTX_new();
-#endif /* OpenSSL < 1.1.0 */
         if (cur->canon_hash->hash_ctx == NULL)
         {
             arc_error(msg, "EVP_MD_CTX_new() failed");
