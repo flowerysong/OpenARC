@@ -79,8 +79,6 @@ openarc_openarc_SOURCES = \
 	openarc/openarc-ar.c \
 	openarc/openarc-ar.h \
 	openarc/openarc-config.h \
-	openarc/openarc-crypto.c \
-	openarc/openarc-crypto.h \
 	openarc/openarc-test.c \
 	openarc/openarc-test.h \
 	openarc/util.c \

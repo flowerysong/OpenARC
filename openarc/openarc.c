@@ -78,7 +78,6 @@
 #include "config.h"
 #include "openarc-ar.h"
 #include "openarc-config.h"
-#include "openarc-crypto.h"
 #include "openarc-test.h"
 #include "openarc.h"
 #include "util.h"
@@ -103,49 +102,48 @@ LIST_HEAD(conflist, configvalue);
 
 struct arcf_config
 {
-    bool            conf_dolog;             /* syslog interesting stuff? */
-    bool            conf_milterv2;          /* using milter v2? */
-    bool            conf_disablecryptoinit; /* disable crypto lib init */
-    bool            conf_enablecores;       /* enable coredumps */
-    bool            conf_reqhdrs;           /* enforce RFC5322 */
-    bool            conf_addswhdr;          /* add software header field */
-    bool            conf_safekeys;          /* require safe keys */
-    bool            conf_keeptmpfiles;      /* keep temp files */
-    bool            conf_finalreceiver;     /* act as final receiver */
-    bool            conf_overridecv;        /* allow A-R to override CV */
-    bool            conf_authreschain;      /* include chain in A-R */
-    bool            conf_authrescomments;   /* include comments in A-R */
-    bool            conf_authresip;         /* include remote IP in A-R */
-    unsigned int    conf_refcnt;            /* reference count */
-    unsigned int    conf_mode;              /* mode flags */
-    arc_canon_t     conf_canonhdr;          /* canonicalization for header */
-    arc_canon_t     conf_canonbody;         /* canonicalization for body */
-    arc_alg_t       conf_signalg;           /* signing algorithm */
-    uint64_t        conf_fixedtime;         /* fixed timestamp */
-    char           *conf_selector;          /* signing selector */
-    char           *conf_keyfile;           /* key file */
-    char           *conf_testkeys;          /* keys for non-DNS lookup */
-    char           *conf_tmpdir;            /* temp file directory */
-    char           *conf_authservid;        /* ID for A-R fields */
-    char           *conf_peerfile;          /* peer hosts table */
-    char           *conf_domain;            /* domain */
-    char           *conf_signhdrs_raw;      /* headers to sign (raw) */
-    const char    **conf_signhdrs;          /* headers to sign (array) */
-    char           *conf_oversignhdrs_raw;  /* fields to over-sign (raw) */
-    const char    **conf_oversignhdrs;      /* fields to over-sign (array) */
-    unsigned char  *conf_keydata;           /* binary key data */
-    size_t          conf_keylen;            /* key length */
-    int             conf_maxhdrsz;          /* max. header size */
-    int             conf_minkeysz;          /* min. key size */
-    int             conf_sigttl;            /* signature TTL */
-    int             conf_ret_disabled;      /* configured not to process */
-    int             conf_ret_unable;        /* internal error */
-    int             conf_ret_unwilling;     /* badly formed message */
-    struct config  *conf_data;              /* configuration data */
-    ARC_LIB        *conf_libopenarc;        /* shared library instance */
-    struct conflist conf_peers;             /* peers hosts */
-    struct conflist conf_internal;          /* internal hosts */
-    struct conflist conf_sealheaderchecks;  /* header checks for sealing */
+    bool            conf_dolog;            /* syslog interesting stuff? */
+    bool            conf_milterv2;         /* using milter v2? */
+    bool            conf_enablecores;      /* enable coredumps */
+    bool            conf_reqhdrs;          /* enforce RFC5322 */
+    bool            conf_addswhdr;         /* add software header field */
+    bool            conf_safekeys;         /* require safe keys */
+    bool            conf_keeptmpfiles;     /* keep temp files */
+    bool            conf_finalreceiver;    /* act as final receiver */
+    bool            conf_overridecv;       /* allow A-R to override CV */
+    bool            conf_authreschain;     /* include chain in A-R */
+    bool            conf_authrescomments;  /* include comments in A-R */
+    bool            conf_authresip;        /* include remote IP in A-R */
+    unsigned int    conf_refcnt;           /* reference count */
+    unsigned int    conf_mode;             /* mode flags */
+    arc_canon_t     conf_canonhdr;         /* canonicalization for header */
+    arc_canon_t     conf_canonbody;        /* canonicalization for body */
+    arc_alg_t       conf_signalg;          /* signing algorithm */
+    uint64_t        conf_fixedtime;        /* fixed timestamp */
+    char           *conf_selector;         /* signing selector */
+    char           *conf_keyfile;          /* key file */
+    char           *conf_testkeys;         /* keys for non-DNS lookup */
+    char           *conf_tmpdir;           /* temp file directory */
+    char           *conf_authservid;       /* ID for A-R fields */
+    char           *conf_peerfile;         /* peer hosts table */
+    char           *conf_domain;           /* domain */
+    char           *conf_signhdrs_raw;     /* headers to sign (raw) */
+    const char    **conf_signhdrs;         /* headers to sign (array) */
+    char           *conf_oversignhdrs_raw; /* fields to over-sign (raw) */
+    const char    **conf_oversignhdrs;     /* fields to over-sign (array) */
+    unsigned char  *conf_keydata;          /* binary key data */
+    size_t          conf_keylen;           /* key length */
+    int             conf_maxhdrsz;         /* max. header size */
+    int             conf_minkeysz;         /* min. key size */
+    int             conf_sigttl;           /* signature TTL */
+    int             conf_ret_disabled;     /* configured not to process */
+    int             conf_ret_unable;       /* internal error */
+    int             conf_ret_unwilling;    /* badly formed message */
+    struct config  *conf_data;             /* configuration data */
+    ARC_LIB        *conf_libopenarc;       /* shared library instance */
+    struct conflist conf_peers;            /* peers hosts */
+    struct conflist conf_internal;         /* internal hosts */
+    struct conflist conf_sealheaderchecks; /* header checks for sealing */
 };
 
 /*
@@ -1624,10 +1622,6 @@ arcf_config_load(struct config      *data,
             (void) config_get(data, "Syslog", &conf->conf_dolog,
                               sizeof conf->conf_dolog);
         }
-
-        (void) config_get(data, "DisableCryptoInit",
-                          &conf->conf_disablecryptoinit,
-                          sizeof conf->conf_disablecryptoinit);
 
         if (!conf->conf_addswhdr)
         {
@@ -5172,19 +5166,6 @@ main(int argc, char **argv)
     }
 #endif /* HAVE_SMFI_OPENSOCKET */
 
-#if OPENSSL_VERSION_NUMBER < 0x10100000L
-    /* initialize libcrypto mutexes */
-    if (!curconf->conf_disablecryptoinit)
-    {
-        status = arcf_crypto_init();
-        if (status != 0)
-        {
-            fprintf(stderr, "%s: error initializing crypto library: %s\n",
-                    progname, strerror(status));
-        }
-    }
-#endif /* OpenSSL < 1.1.0 */
-
     pthread_mutex_init(&conf_lock, NULL);
     pthread_mutex_init(&pwdb_lock, NULL);
 
@@ -5255,10 +5236,6 @@ main(int argc, char **argv)
     {
         (void) unlink(pidfile);
     }
-
-#if OPENSSL_VERSION_NUMBER < 0x10100000L
-    arcf_crypto_free();
-#endif /* OpenSSL < 1.1.0 */
 
     arcf_config_free(curconf);
 

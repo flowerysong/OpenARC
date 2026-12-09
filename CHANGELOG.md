@@ -7,6 +7,7 @@ All notable changes to this project will be documented in this file.
 ### Added
 
 ### Changed
+* OpenSSL < 1.1.0 is no longer supported.
 
 ### Fixed
 

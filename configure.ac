@@ -317,7 +317,7 @@ AM_CONDITIONAL([DEBUG], [test x"$enable_debug" = x"yes"])
 # OpenSSL
 #
 
-PKG_CHECK_MODULES([OPENSSL], [openssl >= 1.0.0])
+PKG_CHECK_MODULES([OPENSSL], [openssl >= 1.1.0])
 AC_SUBST(OPENSSL_CFLAGS)
 AC_SUBST(OPENSSL_LIBS)
 
