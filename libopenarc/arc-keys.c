@@ -352,6 +352,12 @@ arc_get_key_dns(ARC_MESSAGE *msg, char *buf, size_t buflen)
     {
         c = *cp++;
         rdlength--;
+        if (c > rdlength)
+        {
+            arc_error(msg, "'%s' reply corrupt", qname);
+            return ARC_STAT_KEYFAIL;
+        }
+
         while (c > 0 && p < eob)
         {
             *p++ = *cp++;
