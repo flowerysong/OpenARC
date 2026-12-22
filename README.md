@@ -32,7 +32,7 @@ file to determine which license(s) are applicable to that file.
 ## Contributing
 
 Code contributions, issues, and discussions containing LLM output are
-not welcome. If you believe the subtance of the chatbot output is
+not welcome. If you believe the substance of the chatbot output is
 worthwhile, please take the time to understand it yourself and write
 it out in your own words.
 
