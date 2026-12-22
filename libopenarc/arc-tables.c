@@ -66,13 +66,6 @@ static struct nametable prv_keytypes[] = /* key types */
 };
 struct nametable       *keytypes = prv_keytypes;
 
-static struct nametable prv_querytypes[] = /* query types */
-    {
-        {"dns", ARC_QUERY_DNS},
-        {NULL,  -1           },
-};
-struct nametable       *querytypes = prv_querytypes;
-
 static struct nametable prv_chainstatus[] = /* chain status */
     {
         {"none",    ARC_CHAIN_NONE   },
@@ -82,24 +75,6 @@ static struct nametable prv_chainstatus[] = /* chain status */
         {NULL,      -1               },
 };
 struct nametable       *chainstatus = prv_chainstatus;
-
-static struct nametable prv_results[] = /* result codes */
-    {
-        {"Success",              ARC_STAT_OK          },
-        {"Bad signature",        ARC_STAT_BADSIG      },
-        {"No signature",         ARC_STAT_NOSIG       },
-        {"No key",               ARC_STAT_NOKEY       },
-        {"Unable to verify",     ARC_STAT_CANTVRFY    },
-        {"Syntax error",         ARC_STAT_SYNTAX      },
-        {"Resource unavailable", ARC_STAT_NORESOURCE  },
-        {"Internal error",       ARC_STAT_INTERNAL    },
-        {"Revoked key",          ARC_STAT_REVOKED     },
-        {"Invalid parameter",    ARC_STAT_INVALID     },
-        {"Not implemented",      ARC_STAT_NOTIMPLEMENT},
-        {"Key retrieval failed", ARC_STAT_KEYFAIL     },
-        {NULL,                   -1                   },
-};
-struct nametable       *results = prv_results;
 
 static struct nametable prv_settypes[] = /* set types */
     {
