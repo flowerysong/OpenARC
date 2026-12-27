@@ -41,9 +41,6 @@
 #include <strl.h>
 #endif /* USE_STRL_H */
 
-/* prototypes */
-extern void arc_error(ARC_MESSAGE *, const char *, ...);
-
 /* local definitions needed for DNS queries */
 #define MAXPACKET 8192
 #if defined(__RES) && (__RES >= 19940415)

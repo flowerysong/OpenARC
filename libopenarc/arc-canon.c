@@ -50,9 +50,6 @@
 #define ARC_ISWSP(x)  ((x) == 011 || (x) == 040)
 #define ARC_ISLWSP(x) ((x) == 011 || (x) == 012 || (x) == 015 || (x) == 040)
 
-/* prototypes */
-extern void arc_error(ARC_MESSAGE *, const char *, ...);
-
 /* ========================= PRIVATE SECTION ========================= */
 
 /*
