@@ -301,8 +301,9 @@ This is expected to be a comma-separated list of header field names, and
 matching is case-insensitive.
 If the list omits any header field that is mandated by the ARC specification,
 those fields are implicitly added.
-By default, those fields listed in the DKIM specification as
-"SHOULD" be signed (RFC6376, Section 5.4) will be signed by the filter.
+By default all header fields not explicitly disallowed by the ARC specification
+will be signed by the filter, so you should consider setting this to a more
+reasonable value.
 .It Cm Socket Pq string
 Specifies the socket that should be established by the filter to receive
 connections from the MTA.
